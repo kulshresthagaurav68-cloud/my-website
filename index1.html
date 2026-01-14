@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sandeep Lights | Home</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+body{margin:0;font-family:Segoe UI;background:#907979;color:#222}
+nav{display:flex;justify-content:space-between;align-items:center;padding:15px 40px;border-bottom:1px solid #302d2e}
+nav a{text-decoration:none;color:#222;margin:0 12px;font-weight:500}
+header{text-align:center;padding:60px 20px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:25px;padding:40px}
+.card{border:1px solid #a2a38c;border-radius:12px;padding:20px;text-align:center;transition:.3s}
+.card img{width:100%;height:200px;object-fit:cover;border-radius:10px}
+.card:hover{transform:scale(1.05);box-shadow:0 10px 25px rgba(0,0,0,.1)}
+footer{text-align:center;padding:20px;border-top:1px solid #222020;color:#777}
+.whatsapp{position:fixed;bottom:25px;right:25px;background:#25d366;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:30px;text-decoration:none}
+
+.logo-box img{
+    height:50px;
+    display:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+    
+<h2>Sandeep Lights</h2>
+ 
+
+
+<div>
+<a href="index1.html">Home</a>
+<a href="about.html">About</a>
+<a href="products.html">Products</a>
+<a href="gallery.html">Gallery</a>
+<a href="contact.html">Contact</a>
+</div>
+</nav>
+
+<header>
+<h1>Premium Decorative Lighting</h1>
+<p>Chandeliers • Fancy Ceiling • Wall • Luxury Lights</p>
+<p> Since 1997 Manufacturing all types of fancy lights , Glasses , chandelier, table lamps, Hanging lights,wall lights.</p>
+<p><strong>📞 +91 9536976358</strong></p>
+</header>
+
+<section class="products">
+<div class="card"><img src="https://haroldelectricals.com/cdn/shop/products/Alluring-Lipheion-Crystal-Petal-Chandelier.jpg?v=1649703725"><h3>Chandeliers</h3></div>
+<div class="card"><img src="https://chandelierslife.com/cdn/shop/articles/thumbnail_c5de1cfb-6fbb-4f4b-b86c-909c765b6240.jpg?v=1737636729"><h3>Ceiling Lights</h3></div>
+<div class="card"><img src="https://shreekalahomedecor.com/wp-content/uploads/2023/06/1-28.jpg"><h3>Wall Lights</h3></div>
+<div class="card"><img src="https://images.jdmagicbox.com/quickquotes/images_main/-7rmd5xi1.jpg"><h3>Decorative Lights</h3></div>
+</section>
+
+<footer>© <span id="year"></span> Sandeep Lights</footer>
+
+<a href="https://wa.me/9536976358" class="whatsapp"><i class="fab fa-whatsapp"></i></a>
+
+<script>
+   
+function uploadLogo(event){
+    const file = event.target.files[0];
+    const reader = new FileReader();
+
+    reader.onload = function(){
+        localStorage.setItem("businessLogo", reader.result);
+        displayLogo();
+    };
+
+    if(file){
+        reader.readAsDataURL(file);
+    }
+}
+
+function displayLogo(){
+    const logo = localStorage.getItem("businessLogo");
+    const img = document.getElementById("logoPreview");
+
+    if(logo){
+        img.src = logo;
+        img.style.display = "block";
+    }
+}
+
+// Load logo on page load
+window.onload = displayLogo;
+</script>
+
+document.getElementById("year").innerText = new Date().getFullYear();
+</script>
+
+</body>
+</html>
